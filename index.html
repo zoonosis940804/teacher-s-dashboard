@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>교사용 대시보드</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Jua&family=Nanum+Gothic:wght@400;700;800&family=Single+Day&family=Song+Myung&display=swap');
+
+        :root {
+            --bg-gradient: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            --text-main: #ffffff; --text-sub: #94a3b8;
+            --accent-1: #38bdf8; --accent-1-glow: rgba(56,189,248,0.4); --accent-2: #fbbf24;
+            --panel-bg: rgba(0,0,0,0.4); --panel-bg-inner: rgba(0,0,0,0.2);
+            --border-color: rgba(255,255,255,0.1); --font-family: 'Nanum Gothic', sans-serif;
+            --note-1: #ffe066; --note-2: #ff9a76; --note-3: #a8e6cf;
+            --note-4: #dcd6f7; --note-5: #ffc4d6; --note-6: #84dfff;
+            --note-text: #1a1a2e;
+        }
+        body.theme-color-pink {
+            --bg-gradient: linear-gradient(135deg, #ffe2e2 0%, #ffc3c3 100%);
+            --text-main: #4a154b; --text-sub: #7a437b; --accent-1: #d81b60;
+            --accent-1-glow: rgba(216,27,96,0.3); --accent-2: #e64a19;
+            --panel-bg: rgba(255,255,255,0.65); --panel-bg-inner: rgba(255,255,255,0.45);
+            --border-color: rgba(0,0,0,0.08);
+            --note-1: #1565c0; --note-2: #2e7d32; --note-3: #e65100;
+            --note-4: #6a1b9a; --note-5: #00838f; --note-6: #f9a825;
+            --note-text: #ffffff;
+        }
+        body.theme-color-sky {
+            --bg-gradient: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+            --text-main: #0f172a; --text-sub: #334155; --accent-1: #0284c7;
+            --accent-1-glow: rgba(2,132,199,0.3); --accent-2: #ea580c;
+            --panel-bg: rgba(255,255,255,0.65); --panel-bg-inner: rgba(255,255,255,0.45);
+            --border-color: rgba(0,0,0,0.08);
+            --note-1: #c62828; --note-2: #e65100; --note-3: #1b5e20;
+            --note-4: #4a148c; --note-5: #bf360c; --note-6: #0d47a1;
+            --note-text: #ffffff;
+        }
+        body.theme-color-dark {
+            --bg-gradient: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            --text-main: #ffffff; --text-sub: #94a3b8; --accent-1: #38bdf8;
+            --accent-1-glow: rgba(56,189,248,0.4); --accent-2: #fbbf24;
+            --panel-bg: rgba(0,0,0,0.4); --panel-bg-inner: rgba(0,0,0,0.2);
+            --border-color: rgba(255,255,255,0.1);
+            --note-1: #ffe066; --note-2: #ff9a76; --note-3: #a8e6cf;
+            --note-4: #dcd6f7; --note-5: #ffc4d6; --note-6: #84dfff;
+            --note-text: #1a1a2e;
+        }
+        body.theme-color-black {
+            --bg-gradient: #0f0f0f;
+            --text-main: #f8fafc; --text-sub: #64748b; --accent-1: #10b981;
+            --accent-1-glow: rgba(16,185,129,0.4); --accent-2: #f59e0b;
+            --panel-bg: rgba(30,30,30,0.8); --panel-bg-inner: rgba(45,45,45,0.6);
+            --border-color: rgba(255,255,255,0.15);
+            --note-1: #ffd93d; --note-2: #ff6b6b; --note-3: #6bcb77;
+            --note-4: #c89afc; --note-5: #ff8fab; --note-6: #4cc9f0;
+            --note-text: #1a1a2e;
+        }
+        body.theme-color-green {
+            --bg-gradient: linear-gradient(135deg, #dcfce7 0%, #86efac 100%);
+            --text-main: #064e3b; --text-sub: #166534; --accent-1: #047857;
+            --accent-1-glow: rgba(4,120,87,0.3); --accent-2: #b45309;
+            --panel-bg: rgba(255,255,255,0.65); --panel-bg-inner: rgba(255,255,255,0.45);
+            --border-color: rgba(0,0,0,0.08);
+            --note-1: #ad1457; --note-2: #d84315; --note-3: #283593;
+            --note-4: #6a1b9a; --note-5: #e65100; --note-6: #b71c1c;
+            --note-text: #ffffff;
+        }
+        body.theme-font-nanum { --font-family: 'Nanum Gothic', sans-serif; }
+        body.theme-font-single { --font-family: 'Single Day', cursive; }
+        body.theme-font-jua { --font-family: 'Jua', sans-serif; }
+        body.theme-font-dohyeon { --font-family: 'Do Hyeon', sans-serif; }
+        body.theme-font-songmyung { --font-family: 'Song Myung', serif; }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            width: 100vw; height: 100vh; overflow: hidden;
+            background: var(--bg-gradient); color: var(--text-main);
+            font-family: var(--font-family); display: flex; flex-direction: column;
+            padding: 15px 20px; transition: background 0.5s ease, color 0.5s ease;
+        }
+
+        .top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; flex-shrink: 0; }
+        .top-left { display: flex; align-items: center; gap: 20px; }
+        .datetime { font-size: 3rem; line-height: 1.1; color: var(--text-main); text-shadow: 2px 2px 5px rgba(0,0,0,0.2); }
+        .weather-box { display: flex; align-items: center; gap: 16px; font-size: 1rem; color: var(--text-main); flex-wrap: wrap; }
+        .weather-section { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+        .weather-highlight { color: var(--accent-2); font-size: 1.1rem; }
+        .current-temp { color: var(--accent-1); font-size: 1.3rem; text-shadow: 0 0 10px var(--accent-1-glow); margin: 0 2px; }
+        .icon-btn {
+            width: 44px; height: 44px; border-radius: 50%;
+            background: var(--panel-bg); backdrop-filter: blur(5px);
+            display: flex; justify-content: center; align-items: center;
+            cursor: pointer; border: 1px solid var(--border-color);
+            font-size: 1.6rem; transition: all 0.2s; color: var(--text-main);
+        }
+        .icon-btn:hover { background: var(--panel-bg-inner); transform: scale(1.1); }
+
+        .theme-menu {
+            position: fixed; top: 68px; right: 20px;
+            background: var(--bg-gradient); backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color); border-radius: 15px;
+            padding: 8px; display: none; flex-direction: column; gap: 2px;
+            z-index: 9000; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .theme-option { padding: 6px 13px; color: var(--text-main); cursor: pointer; border-radius: 10px; transition: background 0.2s; font-size: 0.95rem; white-space: nowrap; }
+        .theme-option:hover { background: var(--panel-bg-inner); color: var(--accent-1); }
+
+        .main-grid { flex: 1; display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+
+        /* 상단: 작게 (포스트잇 + 달력) */
+        .top-row { display: flex; gap: 10px; flex: 0.55; min-height: 0; }
+
+        /* 하단: 크게 (폴더 3열) */
+        .bottom-row { display: flex; gap: 10px; flex: 1; min-height: 0; }
+
+        /* 포스트잇 */
+        .postit-area { flex: 3; display: flex; flex-direction: column; min-width: 0; }
+        .postit-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; flex-shrink: 0; }
+        .postit-header-left { font-size: 1.1rem; color: var(--accent-1); }
+        .postit-add-btn {
+            padding: 4px 14px; background: var(--accent-1); color: #fff; border: none;
+            border-radius: 7px; font-size: 0.85rem; cursor: pointer; font-family: var(--font-family);
+        }
+        .postit-add-btn:hover { filter: brightness(0.9); }
+        .postit-grid { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr; gap: 8px; min-height: 0; }
+
+        .postit {
+            border-radius: 3px; padding: 10px 10px 6px; display: flex; flex-direction: column;
+            position: relative; overflow: hidden; min-height: 0;
+            box-shadow: 3px 3px 10px rgba(0,0,0,0.25), inset 0 0 30px rgba(255,255,255,0.08);
+            transition: transform 0.15s;
+        }
+        .postit::after { content:''; position:absolute; bottom:0; right:0; width:16px; height:16px; background:linear-gradient(135deg,transparent 50%,rgba(0,0,0,0.06) 50%); }
+        .postit:hover { transform: translateY(-2px); }
+        .postit-del { position:absolute; top:4px; right:6px; font-size:0.9rem; cursor:pointer; opacity:0.25; transition:opacity 0.2s; line-height:1; z-index:1; }
+        .postit-del:hover { opacity:1; }
+        .postit-title-input {
+            border:none; background:transparent; font-size:0.9rem; font-weight:800;
+            padding:0 0 4px; margin-bottom:4px; border-bottom:1px dashed rgba(0,0,0,0.12);
+            outline:none; font-family:var(--font-family); width:calc(100% - 18px);
+        }
+        .postit-lines { flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:1px; }
+        .postit-lines::-webkit-scrollbar { width:2px; }
+        .postit-lines::-webkit-scrollbar-thumb { background:rgba(0,0,0,0.1); border-radius:2px; }
+        .postit-line { display:flex; align-items:flex-start; gap:4px; padding:1px 0; border-bottom:1px dotted rgba(0,0,0,0.05); position:relative; }
+        .postit-line input[type="checkbox"] { width:14px; height:14px; cursor:pointer; flex-shrink:0; margin-top:2px; accent-color:rgba(0,0,0,0.45); }
+        .postit-line-text { border:none; background:transparent; font-size:0.85rem; outline:none; font-family:var(--font-family); flex:1; padding:0; line-height:1.4; min-width:0; }
+        .postit-line.checked .postit-line-text { text-decoration:line-through; opacity:0.4; }
+        .postit-line .line-del { position:absolute; right:0; top:1px; font-size:0.65rem; cursor:pointer; opacity:0; transition:opacity 0.15s; }
+        .postit-line:hover .line-del { opacity:0.5; }
+        .postit-line .line-del:hover { opacity:1; }
+        .postit-addline { margin-top:auto; padding-top:3px; text-align:center; font-size:0.75rem; cursor:pointer; opacity:0.25; transition:opacity 0.2s; flex-shrink:0; }
+        .postit-addline:hover { opacity:0.8; }
+        .postit-empty {
+            border:2px dashed var(--border-color); border-radius:4px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center;
+            cursor:pointer; transition:all 0.2s; color:var(--text-sub); gap:4px;
+        }
+        .postit-empty:hover { border-color:var(--accent-1); color:var(--accent-1); background:var(--panel-bg-inner); }
+        .postit-empty .pe-icon { font-size:1.6rem; }
+        .postit-empty .pe-text { font-size:0.8rem; }
+
+        /* 달력 */
+        .card {
+            background: var(--panel-bg); backdrop-filter: blur(5px);
+            border: 1px solid var(--border-color); border-radius: 14px;
+            padding: 14px; display: flex; flex-direction: column; overflow: hidden;
+        }
+        .card-title {
+            font-size: 1.05rem; color: var(--accent-1); margin-bottom: 8px;
+            padding-bottom: 6px; border-bottom: 1px solid var(--border-color);
+            display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
+        }
+        .card-title-text { display: flex; align-items: center; gap: 6px; }
+        .card-calendar { flex: 1.2; min-width: 250px; }
+        #mini-cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:1px; text-align:center; margin-bottom:6px; }
+        .mcal-header { color:var(--text-sub); padding:2px 0; font-size:0.8rem; border-bottom:1px solid var(--border-color); }
+        .mcal-day { aspect-ratio:1.3/1; display:flex; justify-content:center; align-items:center; border-radius:5px; font-size:0.85rem; color:var(--text-main); }
+        .mcal-day.today { background:var(--accent-1-glow); border:1px solid var(--accent-1); border-radius:50%; font-weight:bold; }
+        .mcal-day.has-event { color:var(--accent-2); font-weight:bold; }
+        .mcal-day.red-day { color:#f87171; }
+        .cal-events { flex:1; overflow-y:auto; }
+        .cal-events::-webkit-scrollbar { width:3px; }
+        .cal-events::-webkit-scrollbar-thumb { background:var(--border-color); border-radius:3px; }
+        .cal-ev { display:flex; gap:6px; padding:4px 5px; border-bottom:1px dashed var(--border-color); }
+        .cal-ev-date { color:var(--accent-1); min-width:48px; flex-shrink:0; font-size:0.85rem; }
+        .cal-ev-content { color:var(--text-main); font-size:0.85rem; word-break:keep-all; flex:1; }
+
+        /* 하단 폴더 영역 — 큰 빈 공간 */
+        .folder-panel {
+            flex: 1;
+            background: var(--panel-bg); backdrop-filter: blur(5px);
+            border: 1px solid var(--border-color); border-radius: 14px;
+            padding: 12px 16px; display: flex; flex-direction: column; overflow: hidden;
+        }
+        .folder-panel-title {
+            font-size: 0.95rem; color: var(--text-sub); margin-bottom: 8px;
+            padding-bottom: 6px; border-bottom: 1px solid var(--border-color);
+            flex-shrink: 0; display: flex; align-items: center; gap: 6px;
+        }
+        .folder-panel-body {
+            flex: 1; border-radius: 10px;
+            /* 빈 공간 — 사용자가 OS에서 폴더/파일을 배치하는 영역 */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="top-left">
+            <div class="datetime" id="datetime">로딩 중...</div>
+            <div class="weather-box" id="weather-box">날씨 정보를 불러오는 중...</div>
+        </div>
+        <div class="top-right">
+            <div class="icon-btn" onclick="toggleThemeMenu()" title="테마 설정">⚙️</div>
+        </div>
+    </div>
+
+    <div class="theme-menu" id="theme-menu">
+        <div style="padding:3px 10px; font-size:0.8rem; color:var(--text-sub);">🎨 색상</div>
+        <div class="theme-option" onclick="applyColor('theme-color-pink')">🌸 핑크</div>
+        <div class="theme-option" onclick="applyColor('theme-color-sky')">☁️ 하늘</div>
+        <div class="theme-option" onclick="applyColor('theme-color-dark')">🌌 다크</div>
+        <div class="theme-option" onclick="applyColor('theme-color-black')">⬛ 블랙</div>
+        <div class="theme-option" onclick="applyColor('theme-color-green')">🌿 그린</div>
+        <div style="border-top:1px solid var(--border-color); margin:2px 0;"></div>
+        <div style="padding:3px 10px; font-size:0.8rem; color:var(--text-sub);">🔤 폰트</div>
+        <div class="theme-option" onclick="applyFont('theme-font-nanum')" style="font-family:'Nanum Gothic'">가 나눔고딕</div>
+        <div class="theme-option" onclick="applyFont('theme-font-single')" style="font-family:'Single Day'">가 싱글 데이</div>
+        <div class="theme-option" onclick="applyFont('theme-font-jua')" style="font-family:'Jua'">가 주아</div>
+        <div class="theme-option" onclick="applyFont('theme-font-dohyeon')" style="font-family:'Do Hyeon'">가 도현</div>
+        <div class="theme-option" onclick="applyFont('theme-font-songmyung')" style="font-family:'Song Myung'">가 송명</div>
+        <div style="border-top:1px solid var(--border-color); margin:2px 0;"></div>
+        <div class="theme-option" onclick="exportAllData()">💾 데이터 백업</div>
+        <div class="theme-option" onclick="document.getElementById('import-file').click()">📂 데이터 불러오기</div>
+        <div class="theme-option" onclick="autoDetectLocation()">📍 현재 위치로 날씨 설정</div>
+        <input type="file" id="import-file" accept=".json" style="display:none;" onchange="importAllData(event)">
+    </div>
+
+    <div class="main-grid">
+        <!-- 상단: 포스트잇 + 달력 (작게) -->
+        <div class="top-row">
+            <div class="postit-area">
+                <div class="postit-header">
+                    <div class="postit-header-left">📌 메모</div>
+                    <button class="postit-add-btn" onclick="addPostit()">+ 새 메모</button>
+                </div>
+                <div class="postit-grid" id="postit-grid"></div>
+            </div>
+            <div class="card card-calendar">
+                <div class="card-title">
+                    <div class="card-title-text">📅 이번 달</div>
+                    <span id="cal-month-label" style="font-size:0.85rem; color:var(--text-sub);"></span>
+                </div>
+                <div id="mini-cal-grid"></div>
+                <div class="cal-events" id="cal-events"></div>
+            </div>
+        </div>
+
+        <!-- 하단: 빈 폴더 영역 3열 (크게) -->
+        <div class="bottom-row">
+            <div class="folder-panel">
+                <div class="folder-panel-title">🔗 프로그램</div>
+                <div class="folder-panel-body"></div>
+            </div>
+            <div class="folder-panel">
+                <div class="folder-panel-title">📚 수업 폴더</div>
+                <div class="folder-panel-body"></div>
+            </div>
+            <div class="folder-panel">
+                <div class="folder-panel-title">💼 업무 폴더</div>
+                <div class="folder-panel-body"></div>
+            </div>
+        </div>
+    </div>
+
+<script>
+    const SK = 'teacher-dashboard-v2', MAX = 3;
+    const CV = ['--note-1','--note-2','--note-3','--note-4','--note-5','--note-6'];
+
+    function dflt() {
+        return {
+            postits: [
+                { id:1, title:'오늘 할 일', colorIdx:0, lines:[
+                    {text:'⚙️ 톱니바퀴로 테마 바꾸기',checked:false},
+                    {text:'💾 데이터 백업해두기',checked:false},
+                ]},
+                { id:2, title:'이번 주 업무', colorIdx:1, lines:[
+                    {text:'학교생활기록부 점검',checked:false},
+                    {text:'4월 교육과정 재구성',checked:false},
+                ]}
+            ],
+            monthlyPlans: [],
+            weather:{lat:'37.501509',lng:'127.164348'}
+        };
+    }
+
+    let D = {};
+    function load() { const s=localStorage.getItem(SK); D=s?{...dflt(),...JSON.parse(s)}:dflt(); if(!D.postits)D.postits=[]; }
+    function save() { localStorage.setItem(SK,JSON.stringify(D)); }
+
+    // 테마
+    function toggleThemeMenu() { const m=document.getElementById('theme-menu'); m.style.display=m.style.display==='flex'?'none':'flex'; }
+    function applyColor(c) {
+        document.body.classList.remove('theme-color-pink','theme-color-sky','theme-color-dark','theme-color-black','theme-color-green');
+        document.body.classList.add(c); localStorage.setItem('teacher-dash-color',c);
+        document.getElementById('theme-menu').style.display='none';
+        setTimeout(renderPostits, 30);
+    }
+    function applyFont(f) {
+        document.body.classList.remove('theme-font-nanum','theme-font-single','theme-font-jua','theme-font-dohyeon','theme-font-songmyung');
+        document.body.classList.add(f); localStorage.setItem('teacher-dash-font',f);
+        document.getElementById('theme-menu').style.display='none';
+    }
+    document.body.addEventListener('click',e=>{if(!e.target.closest('.icon-btn')&&!e.target.closest('.theme-menu'))document.getElementById('theme-menu').style.display='none';});
+
+    // 시계
+    function updateClock() {
+        const n=new Date(),d=['일','월','화','수','목','금','토'];
+        document.getElementById('datetime').innerText=`${n.getMonth()+1}월 ${n.getDate()}일 (${d[n.getDay()]}) ${n.getHours()}:${String(n.getMinutes()).padStart(2,'0')}`;
+    }
+
+    // 날씨
+    async function updateWeather() {
+        let lat = D.weather.lat, lon = D.weather.lng;
+        async function tryGeo() {
+            return new Promise(resolve => {
+                if (!navigator.geolocation) { resolve(false); return; }
+                navigator.geolocation.getCurrentPosition(
+                    pos => { lat = pos.coords.latitude; lon = pos.coords.longitude; resolve(true); },
+                    () => resolve(false), { timeout: 5000, maximumAge: 600000 }
+                );
+            });
+        }
+        if (!lat || !lon || isNaN(parseFloat(lat)) || isNaN(parseFloat(lon))) {
+            const ok = await tryGeo();
+            if (!ok) { document.getElementById('weather-box').innerHTML='<span style="color:var(--accent-2);">📍 설정에서 위치를 설정해주세요.</span>'; return; }
+        }
+        try {
+            const [wR,aR]=await Promise.all([
+                fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=weathercode,temperature_2m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FSeoul`),
+                fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=pm10,pm2_5&timezone=Asia%2FSeoul`)
+            ]);
+            if (!wR.ok || !aR.ok) throw new Error('API error');
+            const w=await wR.json(), a=await aR.json();
+            if (w.error || a.error) throw new Error('data error');
+            const code=w.current.weathercode, temp=Math.round(w.current.temperature_2m);
+            const mx=Math.round(w.daily.temperature_2m_max[0]), mn=Math.round(w.daily.temperature_2m_min[0]);
+            const rain=w.daily.precipitation_probability_max[0]+'%';
+            const pm10=Math.round(a.current.pm10), pm25=Math.round(a.current.pm2_5);
+            let icon='☀️';
+            if(code>=1&&code<=3)icon='⛅';else if(code>=45&&code<=48)icon='🌫️';
+            else if(code>=51&&code<=67)icon='☔';else if(code>=71&&code<=77)icon='⛄';
+            else if(code>=80&&code<=82)icon='🌧️';else if(code>=95)icon='⛈️';
+            const pl=(v,t)=>{const[s,c]=t===10?(v<=30?['좋음','#22c55e']:v<=80?['보통','#eab308']:v<=150?['나쁨','#f97316']:['매우나쁨','#ef4444']):(v<=15?['좋음','#22c55e']:v<=35?['보통','#eab308']:v<=75?['나쁨','#f97316']:['매우나쁨','#ef4444']);return`<span style="color:${c};font-weight:bold;padding:1px 6px;border-radius:4px;background:${c}22;">${s}</span>`;};
+            document.getElementById('weather-box').innerHTML=`
+                <div class="weather-section">${icon}</div>
+                <div class="weather-section">☔ <span class="weather-highlight">${rain}</span></div>
+                <div class="weather-section">🌡️ <span class="current-temp">${temp}℃</span> <span style="font-size:0.9rem;color:var(--text-sub);">최저 ${mn}℃ · 최고 ${mx}℃</span></div>
+                <div class="weather-section">미세 ${pl(pm10,10)} 초미세 ${pl(pm25,25)}</div>`;
+        } catch(e) {
+            if (lat == D.weather.lat && navigator.geolocation) { const ok = await tryGeo(); if (ok) return updateWeather(); }
+            document.getElementById('weather-box').innerHTML='<span style="color:#f87171;">날씨 로딩 실패</span>';
+        }
+    }
+
+    function autoDetectLocation() {
+        document.getElementById('theme-menu').style.display='none';
+        if (!navigator.geolocation) { alert('이 브라우저는 위치 감지를 지원하지 않습니다.'); return; }
+        navigator.geolocation.getCurrentPosition(
+            pos => {
+                D.weather.lat = pos.coords.latitude.toFixed(6);
+                D.weather.lng = pos.coords.longitude.toFixed(6);
+                save(); updateWeather();
+                alert(`✅ 위치 설정 완료!\n위도: ${D.weather.lat}\n경도: ${D.weather.lng}`);
+            },
+            err => { alert(err.code===1?'❌ 위치 권한이 거부되었습니다. 브라우저 설정에서 허용해주세요.':'❌ 위치 감지 실패'); },
+            { timeout: 10000, maximumAge: 0, enableHighAccuracy: true }
+        );
+    }
+
+    // 포스트잇
+    function gc(idx) { return getComputedStyle(document.documentElement).getPropertyValue(CV[idx%6]).trim(); }
+    function gt() { return getComputedStyle(document.documentElement).getPropertyValue('--note-text').trim(); }
+    function esc(s) { return String(s||'').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+
+    function renderPostits() {
+        const grid=document.getElementById('postit-grid'); grid.innerHTML=''; const nt=gt();
+        D.postits.forEach((note,ni)=>{
+            const bg=gc(note.colorIdx), el=document.createElement('div');
+            el.className='postit'; el.style.background=bg; el.style.color=nt;
+            let lh='';
+            note.lines.forEach((line,li)=>{
+                lh+=`<div class="postit-line ${line.checked?'checked':''}" >
+                    <input type="checkbox" ${line.checked?'checked':''} onchange="tgl(${ni},${li})">
+                    <input type="text" class="postit-line-text" value="${esc(line.text)}" style="color:${nt};"
+                        onchange="ult(${ni},${li},this.value)" placeholder="내용 입력...">
+                    <span class="line-del" style="color:${nt};" onclick="dlnl(${ni},${li})">✕</span>
+                </div>`;
+            });
+            el.innerHTML=`<span class="postit-del" style="color:${nt};" onclick="delP(${ni})" title="삭제">✕</span>
+                <input class="postit-title-input" style="color:${nt};" value="${esc(note.title)}" placeholder="제목" onchange="utl(${ni},this.value)">
+                <div class="postit-lines">${lh}</div>
+                <div class="postit-addline" style="color:${nt};" onclick="aln(${ni})">+ 줄 추가</div>`;
+            grid.appendChild(el);
+        });
+        for(let i=0;i<MAX-D.postits.length;i++){
+            const e=document.createElement('div'); e.className='postit-empty'; e.onclick=addPostit;
+            e.innerHTML='<div class="pe-icon">+</div><div class="pe-text">메모 추가</div>';
+            grid.appendChild(e);
+        }
+    }
+
+    function addPostit() {
+        if(D.postits.length>=MAX) D.postits.shift();
+        const used=new Set(D.postits.map(p=>p.colorIdx));
+        let ci=0; for(let i=0;i<6;i++){if(!used.has(i)){ci=i;break;}}
+        D.postits.push({id:Date.now(),title:'',colorIdx:ci,lines:[{text:'',checked:false}]});
+        save(); renderPostits();
+        setTimeout(()=>{const t=document.querySelectorAll('.postit-title-input');if(t.length)t[t.length-1].focus();},50);
+    }
+    function delP(ni) { if(!confirm('삭제하시겠습니까?'))return; D.postits.splice(ni,1); save(); renderPostits(); }
+    function utl(ni,v) { D.postits[ni].title=v; save(); }
+    function tgl(ni,li) { D.postits[ni].lines[li].checked=!D.postits[ni].lines[li].checked; save(); renderPostits(); }
+    function ult(ni,li,v) { D.postits[ni].lines[li].text=v; save(); }
+    function dlnl(ni,li) { D.postits[ni].lines.splice(li,1); save(); renderPostits(); }
+    function aln(ni) {
+        D.postits[ni].lines.push({text:'',checked:false}); save(); renderPostits();
+        setTimeout(()=>{const p=document.querySelectorAll('.postit');if(p[ni]){const i=p[ni].querySelectorAll('.postit-line-text');if(i.length)i[i.length-1].focus();}},50);
+    }
+
+    // 달력
+    function renderCal() {
+        const n=new Date(),y=n.getFullYear(),m=n.getMonth();
+        document.getElementById('cal-month-label').innerText=`${y}년 ${m+1}월`;
+        const g=document.getElementById('mini-cal-grid');
+        let h=['일','월','화','수','목','금','토'].map((x,i)=>`<div class="mcal-header${i===0||i===6?' red-day':''}">${x}</div>`).join('');
+        const fd=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate(),td=n.getDate();
+        const ev=new Set();(D.monthlyPlans||[]).forEach(p=>{if(parseInt(p.month)===m+1)ev.add(parseInt(p.date));});
+        for(let i=0;i<fd;i++)h+='<div class="mcal-day"></div>';
+        for(let d=1;d<=dim;d++){const dow=new Date(y,m,d).getDay();let c='mcal-day';if(d===td)c+=' today';if(dow===0||dow===6)c+=' red-day';if(ev.has(d))c+=' has-event';h+=`<div class="${c}">${d}</div>`;}
+        g.innerHTML=h;
+        const el=document.getElementById('cal-events');
+        const up=(D.monthlyPlans||[]).filter(p=>(parseInt(p.month)===m+1&&parseInt(p.date)>=td)||(parseInt(p.month)>m+1)).sort((a,b)=>(a.month*100+a.date)-(b.month*100+b.date)).slice(0,8);
+        el.innerHTML=up.length===0?'<div style="text-align:center;color:var(--text-sub);padding:10px;font-size:0.85rem;">예정된 일정이 없습니다.</div>'
+            :up.map(p=>{const dd=new Date(y,parseInt(p.month)-1,parseInt(p.date));return`<div class="cal-ev"><div class="cal-ev-date">${p.month}/${p.date}(${['일','월','화','수','목','금','토'][dd.getDay()]})</div><div class="cal-ev-content">${p.content||''}</div></div>`;}).join('');
+    }
+
+    // 백업
+    function exportAllData() {
+        const b=new Blob([JSON.stringify(D,null,2)],{type:'application/json'});
+        const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='교사용_대시보드_백업.json';
+        document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u);
+        document.getElementById('theme-menu').style.display='none';
+    }
+    function importAllData(event) {
+        const f=event.target.files[0];if(!f)return;
+        const r=new FileReader();
+        r.onload=e=>{try{D={...dflt(),...JSON.parse(e.target.result)};save();location.reload();}catch(err){alert('파일 형식 오류');}};
+        r.readAsText(f);event.target.value='';document.getElementById('theme-menu').style.display='none';
+    }
+
+    // 초기화
+    window.addEventListener('DOMContentLoaded',()=>{
+        applyColor(localStorage.getItem('teacher-dash-color')||'theme-color-dark');
+        applyFont(localStorage.getItem('teacher-dash-font')||'theme-font-nanum');
+        load(); updateClock(); setInterval(updateClock,1000); updateWeather();
+        renderPostits(); renderCal();
+    });
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('theme-menu').style.display='none';});
+</script>
+</body>
+</html>
